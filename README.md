@@ -1,68 +1,185 @@
-Add to Home Screen Floating Layer
-=================================
+# Laravel Stripe Payment Split System
 
-The script places a floating balloon to your mobile website inviting the user to add your app to the home screen. This is compatible with iPhone/4/iPod-touch and iPad, iOS >= 3.1.1.
+A comprehensive Laravel application for processing payment splits across multiple countries using Stripe Connect. This system enables platforms to automatically distribute payments to multiple recipients in different countries with configurable fees and real-time webhook handling.
 
-Version: 2.0.4 - [Official homepage](http://cubiq.org/add-to-home-screen) - [Video](http://vimeo.com/19090537)
+## 🚀 Quick Start
 
-## Usage
-Include the script and the stylesheet in your page HEAD. That's all. Look at the examples for advanced features. Documentation on [cubiq.org](http://cubiq.org/add-to-home-screen).
+1. **Install Dependencies**
+   ```bash
+   chmod +x install.sh
+   ./install.sh
+   ```
 
-## Localization
-The script auto-detects the user's locale and shows the message in the appropriate language. Currently the following languages are supported:
+2. **Configure Stripe**
+   - Add your Stripe keys to `.env`
+   - Set up your platform account
+   - Configure webhook endpoints
 
-- Arabic [ar]: (thanks to [RageZBla](https://github.com/RageZBla))
-- Catalan [ca_es]: Per instal·lar aquesta aplicació al vostre %device premeu '%icon' i llavors 'Afegir a pantalla d'inici'. (thanks to [@canuda10](http://twitter.com/#!/canuda10))
-- Croatian [hr_hr]: Instaliraj ovu aplikaciju na svoj %device: klikni na '%icon' i odaberi 'Dodaj u početni zaslon'. (thanks to Nikola)
-- Danish [da_dk]: Tilføj denne side til din %device: tryk på '%icon' og derefter 'Tilføj til hjemmeskærm'. (thanks to [jimmiw](https://github.com/jimmiw))
-- German [de_de]: Installieren Sie diese App auf Ihrem %device: '%icon' antippen und dann 'Zum Home-Bildschirm'. (thanks to [@dombn](http://twitter.com/#!/dombn))
-- Greek [el_gr]: Εγκαταστήσετε αυτήν την Εφαρμογή στήν συσκευή σας %device: '%icon' μετά πατάτε 'Προσθήκη σε Αφετηρία'. (thanks to [@rolandguelle](http://twitter.com/#!/rolandguelle))
-- English [en_us]: Install this web app on your %device: tap '%icon' and then 'Add to Home Screen'.
-- Spanish [es_es]: Para instalar esta app en su %device, pulse '%icon' y seleccione 'Añadir a pantalla de inicio'. (thanks to Roberto)
-- French [fr_fr]: Ajoutez cette application sur votre %device en cliquant sur '%icon', puis 'Ajouter à l'écran d'accueil'. (thanks to [@bdufresne](http://twitter.com/#!/bdufresne))
-- Finnish [fi_fi]: Asenna tämä web-sovellus laitteeseesi %device: paina %icon ja sen jälkeen valitse <strong>Lisää Koti-valikkoon</strong> (thanks to [Santeri Vesalainen](https://github.com/santeriv)
-- Hebrew [he\_li]: _for some reasons I have troubles displaying the Hebrew version here, but it is working on the app_ (thanks to [@roitiger](http://twitter.com/#!/roitiger))
-- Hungarian [hu_hu]: Telepítse ezt a web-alkalmazást az Ön %device-jára: nyomjon a %icon-ra majd a 'Főképernyőhöz adás' gombra. (thanks to [Szabó Szabolcs](http://www.szabika.hu))
-- Italian [it_it]: Installa questa applicazione sul tuo %device: premi su '%icon' e poi 'Aggiungi a Home'.
-- Japanese [ja_jp]: このウェブアプリをあなたの%deviceにインストールするには'%icon'をタップして'ホーム画面に追加'を選んでください。(thanks to [@takatama](http://twitter.com/#!/takatama))
-- Korean [ko_kr]: %device에 웹앱을 설치하려면 %icon을 터치 후 "홈화면에 추가"를 선택하세요, (thanks to [@evashork](http://twitter.com/#!/evashork))
-- Norwegian [nb_no]: Installer denne appen på din %device: trykk på '%icon' og deretter 'Legg til på Hjem-skjerm' (thanks to Thomas)
-- Dutch [nl_nl]: Installeer deze webapp op uw %device: tik '%icon' en dan 'Voeg toe aan beginscherm'. (thanks to [@Kracht0147](http://twitter.com/#!/Kracht0147))
-- Polish [pl_pl]: Aby zainstalować tę aplikacje na %device: naciśnij %icon a następnie 'Dodaj jako ikonę'. (thanks to [Damian B](http://dbielawski.com/))
-- Portuguese [pt_br]: Instale este aplicativo em seu %device: aperte '%icon' e selecione 'Adicionar à Tela Inicio'. (thanks to [@mariozuany](http://twitter.com/#!/mariozuany))
-- Portuguese [pt_pt]: Para instalar esta aplicação no seu %device, prima o '%icon' e depois o 'Adicionar ao ecrã principal'. (thanks to [@maboa](http://twitter.com/#!/maboa))
-- Russian [ru_ru]: Установите это веб-приложение на ваш %device: нажмите '%icon', затем 'Добавить в «Домой»'. (thanks to [@myfreeweb](http://twitter.com/#!/myfreeweb))
-- Swedish [sv_se]: Lägg till denna webbapplikation på din %device: tryck på '%icon' och därefter 'Lägg till på hemskärmen'. (thanks to [@fransrosen](http://twitter.com/#!/fransrosen))
-- Thai [th_th]: ติดตั้งเว็บแอพฯ นี้บน %device ของคุณ: แตะ %icon และ เพิ่มที่หน้าจอโฮม (thanks to [@maxart](http://twitter.com/#!/maxart))
-- Tukish [tr_tr]: %device için bu uygulamayı kurduktan sonra %icon simgesine dokunarak Ev Ekranına Ekleyin. (thanks to [@fatihacet](http://twitter.com/#!/fatihacet))
-- Chinese simplified [zh_cn]: 您可以将此应用程式安装到您的 %device 上。请按 %icon 然后点选<strong>添加至主屏幕</strong>。 (thanks to Macro Yau)
-- Chinese traditional [zh_tw]: 您可以將此應用程式安裝到您的 %device 上。請按 %icon 然後點選<strong>加入主畫面螢幕</strong>。 (thanks to Macro Yau)
+3. **Run Migrations**
+   ```bash
+   php artisan migrate
+   ```
 
-**Please help us localizing the script in more languages!**
+4. **Start Development Server**
+   ```bash
+   php artisan serve
+   ```
 
-## License
+## ✨ Features
 
-This software is released under the MIT License.
+- **Multi-Country Support**: Process payments across 40+ countries
+- **Automatic Transfers**: Split payments automatically to recipients
+- **Platform Fees**: Configurable commission structure
+- **Real-time Webhooks**: Live updates for payments and transfers
+- **Connected Accounts**: Easy recipient onboarding
+- **Currency Management**: Automatic currency detection per country
+- **Comprehensive API**: RESTful endpoints for all operations
+- **Frontend Integration**: JavaScript SDK for easy integration
 
-Copyright (c) 2011 Matteo Spinelli, http://cubiq.org/
+## 🌍 Supported Countries
 
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
+The system supports payments and transfers to recipients in:
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+**North America**: US, CA, MX  
+**Europe**: GB, DE, FR, ES, IT, NL, SE, NO, DK, FI, IE, AT, BE, CH, LU, PT, GR, PL, CZ, SK, HU, SI, LV, LT, EE, MT, CY, BG, RO, HR  
+**Asia Pacific**: JP, SG, HK, NZ, MY, TH, IN, AU  
+**South America**: BR
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+## 📚 Documentation
+
+- **[Complete Documentation](PAYMENT_SPLIT_DOCUMENTATION.md)** - Comprehensive guide
+- **[PHP Examples](examples/payment-split-example.php)** - Backend integration examples
+- **[JavaScript Examples](examples/frontend-integration.js)** - Frontend integration guide
+
+## 🏗️ Architecture
+
+```
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── PaymentSplitController.php
+│   │   └── StripeWebhookController.php
+│   ├── Models/
+│   │   ├── PaymentSplit.php
+│   │   └── SplitRecipient.php
+│   └── Services/
+│       └── StripePaymentSplitService.php
+├── config/
+│   └── stripe.php
+├── database/migrations/
+├── routes/api.php
+└── examples/
+```
+
+## 🔧 API Endpoints
+
+### Payment Operations
+- `POST /api/payment-split/create-payment-intent` - Create split payment
+- `GET /api/payment-split/payment/{id}` - Get payment details
+- `POST /api/payment-split/process-transfers/{id}` - Process transfers
+- `GET /api/payment-split/supported-countries` - List supported countries
+
+### Account Management
+- `POST /api/connected-accounts/create` - Create connected account
+- `POST /api/connected-accounts/create-link` - Generate onboarding link
+
+### Webhooks
+- `POST /api/stripe/webhook` - Handle Stripe events
+
+## 💡 Usage Example
+
+```php
+use App\Services\StripePaymentSplitService;
+
+$stripeService = app(StripePaymentSplitService::class);
+
+$paymentData = [
+    'amount' => 10000, // $100.00
+    'currency' => 'USD',
+    'customer_email' => 'customer@example.com'
+];
+
+$recipients = [
+    [
+        'account_id' => 'acct_seller',
+        'percentage' => 80,
+        'name' => 'Seller',
+        'country' => 'US'
+    ],
+    [
+        'account_id' => 'acct_affiliate',
+        'percentage' => 15,
+        'name' => 'Affiliate',
+        'country' => 'CA'
+    ]
+    // Platform keeps 5% + platform fee
+];
+
+$result = $stripeService->createPaymentIntent($paymentData, $recipients);
+```
+
+## 🔐 Security Features
+
+- **Webhook Signature Verification**: All webhooks verified with Stripe signatures
+- **Input Validation**: Comprehensive validation for all API inputs
+- **Error Handling**: Graceful error handling with detailed logging
+- **Environment Variables**: Secure storage of sensitive configurations
+
+## 🚀 Use Cases
+
+- **E-commerce Marketplaces**: Split payments between sellers and affiliates
+- **Service Platforms**: Distribute payments to international service providers
+- **Content Platforms**: Share revenue between creators and editors
+- **Consulting Networks**: Split fees among consultants in different countries
+
+## 📊 Workflow
+
+1. **Account Setup**: Recipients create and verify Stripe Connect accounts
+2. **Payment Intent**: Platform creates payment with split configuration
+3. **Customer Payment**: Customer completes payment via Stripe
+4. **Automatic Distribution**: System automatically transfers funds to recipients
+5. **Real-time Updates**: Webhooks provide live status updates
+
+## 🛠️ Development
+
+### Requirements
+- PHP 8.1+
+- Laravel 10+
+- MySQL/PostgreSQL
+- Stripe Account with Connect enabled
+
+### Environment Variables
+```env
+STRIPE_KEY=pk_test_your_publishable_key
+STRIPE_SECRET=sk_test_your_secret_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+PAYMENT_SPLIT_PLATFORM_STRIPE_ACCOUNT=acct_your_platform_account
+PAYMENT_SPLIT_PLATFORM_FEE_PERCENTAGE=2.5
+```
+
+### Testing
+```bash
+# Run with test data
+php examples/payment-split-example.php
+
+# Test webhooks with Stripe CLI
+stripe listen --forward-to localhost:8000/api/stripe/webhook
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](LICENSE).
+
+## 🆘 Support
+
+For support and questions:
+- Check the [documentation](PAYMENT_SPLIT_DOCUMENTATION.md)
+- Review [examples](examples/)
+- Check Laravel logs for debugging
+
+---
+
+Built with ❤️ using Laravel and Stripe Connect
